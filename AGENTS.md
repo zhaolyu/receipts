@@ -4,17 +4,6 @@ Repository router for Forge slug `receipts`.
 
 **verify**: `npm run verify`
 
-Status: **v0 in progress.** `npm run verify` = typecheck + unit tests + fixture acceptance.
-
-## Contract
-
-- `SPEC.md` is the contract. Where spec and instinct disagree, the spec wins.
-- `CLAUDE.md` holds the build ground rules for the implementing agent. Read it
-  before writing code, and treat its holdout boundaries as hard.
-- Record every `IMPL CHOICE` you resolve in `IMPLEMENTATION_NOTES.md`.
-- `ROADMAP.md` holds the post-v0 evolution path. v0 scope is closed; ideas land
-  there, not in the build.
-
 
 <!-- forge-agent-baseline:v1 begin -->
 ## Forge agent baseline

@@ -37,6 +37,15 @@ describe('rule detection', () => {
     expect(unit.rules.map((rule) => rule.detectedBy)).toEqual(['modal', 'modal']);
   });
 
+  it('detects the same rules in a file with CRLF line endings', () => {
+    const lf = '## Review\n- Check that the summary is under 500 words.\n- NEVER commit to main.\n';
+    const crlf = lf.replace(/\n/g, '\r\n');
+    const pick = (text: string) =>
+      unitOf(text).rules.map((rule) => [rule.line, rule.detectedBy, rule.text, rule.section]);
+    expect(pick(crlf)).toEqual(pick(lf));
+    expect(pick(crlf)).toHaveLength(2);
+  });
+
   it('detects bulleted imperatives', () => {
     const unit = unitOf('- Check that no emojis appear.\n');
     expect(unit.rules).toHaveLength(1);
@@ -137,6 +146,10 @@ describe('include parsing', () => {
 
   it('ignores includes inside code fences', () => {
     expect(parseIncludes('CLAUDE.md', '```\n@include skills/a/SKILL.md\n```')).toEqual([]);
+  });
+
+  it('reads an include from a line that ends in CRLF', () => {
+    expect(parseIncludes('CLAUDE.md', '@docs/rules.md\r\nmore\r\n')).toEqual(['docs/rules.md']);
   });
 
   it('refuses to escape the repo root', () => {

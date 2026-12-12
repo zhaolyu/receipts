@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Entry point. The only place in the codebase that calls process.exit —
- * everything below it returns errors as values (CLAUDE.md style rule).
+ * everything below it returns errors as values; tests/repo-rules.test.ts
+ * checks it.
  */
 import { run } from '../src/cli.ts';
 

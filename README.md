@@ -89,26 +89,14 @@ A footer prints every heuristic in effect — token estimate, similarity thresho
 sets, precedence model, thresholds. Change one and findings change, so you should be able to see
 all of them without reading the detector.
 
-## Hard constraints
+A disposition is a heading, not an action. `retire` means "zero receipts, zero inbound references,
+on-demand" — not "delete this." The tool never edits anything.
 
-- **Read-only.** Never writes inside the audited repo. `--out` pointing inside it is refused with
-  exit 2, before any work happens.
-- **No LLM calls, no network.** Lexical and structural analysis only.
-- **Deterministic.** Same repo state → byte-identical report, modulo the timestamp line. Files
-  walked in sorted path order; findings sorted by `(file, line)`.
-- **No silent truncation.** Files over 2 MB, binary files, unreadable files, and a hit
-  `--max-files` cap are all named in the report. A cap you cannot see reads as full coverage.
-- **Admits blindness.** A unit ≥ 2 KB with zero detected rules raises `SUSPECT_PARSE` rather than
-  reporting a clean file. A false clean is worse than an honest gap.
+## What it guarantees
 
-## Dispositions are headings, not actions
-
-Each disposition is a mechanical trigger, printed with the reason it fired. `retire` means "zero
-receipts, zero inbound references, on-demand" — not "delete this." The tool never edits anything,
-and the report says so in a fixed sentence above the section.
-
-When several triggers fire, precedence is
-`one-home` > `turn-into-check` > `retire` > `probation` > `load-later` > `keep`.
+Read-only, no model calls, no network, byte-identical reports for the same repo state apart from
+the timestamp line, and nothing skipped without being named. [SPEC.md](SPEC.md) §4 and §5 have the
+detail.
 
 ## Development
 
@@ -117,21 +105,18 @@ npm run verify      # typecheck + unit tests + fixture acceptance
 npm run fixtures    # acceptance only
 ```
 
-Acceptance is `npm run fixtures`, which audits three synthetic mini-repos against their
-`EXPECTED.md` ground truth. Those `EXPECTED.md` files are a holdout: if you are implementing
-against [SPEC.md](SPEC.md), do not read them. The grader reports unmet assertions with the
-*actual* value only, so a failing run never leaks the expected one.
+Acceptance audits three synthetic mini-repos against their `EXPECTED.md` ground truth. Those
+files are a holdout: the grader reports an unmet assertion with the *actual* value only, so a
+failing run never leaks the expected one.
 
-[IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md) documents every resolved `IMPL CHOICE`, the
-deviations, and the known weaknesses — including the one that matters most: `probation` keys on
-file mtime, which a fresh clone resets.
+[IMPLEMENTATION_NOTES.md](IMPLEMENTATION_NOTES.md) lists the known weaknesses — including the one
+that matters most: `probation` keys on file mtime, which a fresh clone resets.
 
 Zero runtime dependencies. Dev dependencies are TypeScript and vitest.
 
 ## Status
 
-v0. The spec is [SPEC.md](SPEC.md); it is the contract, and where it disagrees with the code the
-spec wins. [ROADMAP.md](ROADMAP.md) holds the post-v0 path and the ideas deliberately rejected.
+v0. [SPEC.md](SPEC.md) is the contract; where it disagrees with the code, the spec wins.
 
 ## License
 
