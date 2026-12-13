@@ -1,4 +1,4 @@
-import { resolve } from 'node:path';
+import { resolve, sep } from 'node:path';
 import { pairDuplicates } from './duplicates.ts';
 import { assignDispositions } from './dispositions.ts';
 import { detectRules } from './rules.ts';
@@ -28,7 +28,7 @@ export function audit(options: AuditOptions): Result<AuditResult> {
   // — before any work — means a misaimed --out can never half-run.
   if (options.outPath) {
     const out = resolve(options.outPath);
-    if (out === repoPath || out.startsWith(repoPath + '/')) {
+    if (out === repoPath || out.startsWith(repoPath + sep)) {
       return {
         ok: false,
         code: 'OUT_INSIDE_REPO',

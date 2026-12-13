@@ -1,35 +1,11 @@
 # Receipts — repo instructions
 
-You are implementing SPEC.md. Read it fully before writing code.
+Read-only auditor for AI instruction piles. `SPEC.md` is the contract; `npm run verify` must pass.
 
-## Ground rules
-
-- **The spec is the contract.** Ambiguity resolves toward refusing to run over running
-  wrong, and toward admitting blindness (`SUSPECT_PARSE`, `SKIPPED`) over false cleans.
-- **Do not read `fixtures/*/EXPECTED.md`.** Fixture repos themselves are inputs; the
-  EXPECTED files are the holdout the runner grades against.
-- **No LLM calls, no network.** Lexical and structural analysis only. Reports must be
-  reproducible byte-for-byte.
-- **Never write inside an audited repo.** Including fixtures. Including "helpfully."
-
-## Stack
-
-TypeScript CLI, Node ≥ 20, no framework. Dependencies allowed: a YAML parser and a glob
-library; nothing else. Single binary entry `receipts`. Tests in vitest; acceptance is
-`npm run fixtures`, which audits each fixture repo and diffs findings against EXPECTED.md.
-
-## Definition of done
-
-1. `receipts audit <path>` produces the four-section report of SPEC §3 in text and json.
-2. Exit codes exactly per SPEC §2 — including exit 2 on can't-run (no fail-open).
-3. `npm run fixtures` passes all three fixtures.
-4. Two consecutive runs on the same input diff clean except the timestamp line.
-5. The heuristic sets you chose (rule detection, similarity threshold, token estimate,
-   precedence model) are printed in the report footer and documented in
-   IMPLEMENTATION_NOTES.md.
-
-## Style
-
-Small modules: walk → classify → detect-rules → pair-duplicates → receipts → dispositions
-→ render. Each stage pure, taking and returning plain data. Errors are values; the only
-`process.exit` calls live in the entry file.
+- **Where the spec is ambiguous**, refuse to run (exit 2) rather than run wrong, and admit
+  blindness (`SUSPECT_PARSE`, `SKIPPED`) rather than report a false clean.
+- **Do not read `fixtures/*/EXPECTED.md`.** The fixture repos are inputs; the EXPECTED files are
+  the holdout `npm run fixtures` grades against.
+- **Never write inside an audited repo**, fixtures included, by hand or in code.
+- **A new heuristic goes in `src/heuristics.ts` and in the report footer.** One nobody can see
+  cannot be audited.

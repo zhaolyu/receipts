@@ -152,7 +152,7 @@ describe('silent failures (SPEC §5)', () => {
   });
 });
 
-describe('reproducibility (definition of done #4)', () => {
+describe('reproducibility (SPEC §4)', () => {
   it('produces byte-identical reports apart from the timestamp line', () => {
     const dir = makeRepo({
       'CLAUDE.md': '# Rules\n- MUST run tests.\n- NEVER push to main.\n',
@@ -222,5 +222,30 @@ describe('json format', () => {
     const parsed = JSON.parse(outcome.stdout);
     expect(parsed.heuristics.similarityThreshold).toBe(0.7);
     expect(parsed.totals.ruleCount).toBe(1);
+  });
+});
+
+describe('report footer (SPEC §1, §3.1)', () => {
+  // The heuristics a reader must be able to see without opening the detector.
+  const missingFromFooter = (report: string): string[] => {
+    const footer = report.slice(report.lastIndexOf('\n---\n') + 1);
+    return [
+      'token estimate: bytes / 4',
+      'duplicate threshold: Jaccard > 0.7',
+      'normalization:',
+      'rule detection (a): uppercase modal — MUST NOT, MUST,',
+      'rule detection (b): list item opening with an imperative verb',
+      'checkable patterns: numeric-comparison,',
+      'SUSPECT_PARSE when a unit is >= 2000 bytes',
+      'probation staleness cutoff: 90 days',
+    ].filter((line) => !footer.includes(line));
+  };
+
+  it('prints every heuristic in effect in the text report', () => {
+    const report = renderText(auditOf(makeRepo({ 'CLAUDE.md': '- MUST run tests.\n' })), 'T');
+    expect(missingFromFooter(report)).toEqual([]);
+    // The check itself notices a footer that dropped a line.
+    const cut = report.replace(/^ {2}duplicate threshold:.*\n/m, '');
+    expect(missingFromFooter(cut)).toEqual(['duplicate threshold: Jaccard > 0.7']);
   });
 });

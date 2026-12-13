@@ -16,7 +16,7 @@ const USAGE =
 
 /**
  * Parse, run, render. Returns an outcome; the entry file is the only place
- * that calls process.exit (CLAUDE.md style rule).
+ * that exits the process; tests/repo-rules.test.ts checks it.
  *
  * `now` is injectable so tests and fixture runs never depend on the wall clock.
  */

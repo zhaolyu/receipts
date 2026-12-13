@@ -12,8 +12,8 @@ import {
 import type { AuditResult } from './types.ts';
 
 /**
- * SPEC §3 — four sections, in this order, nothing else, then the footer that
- * CLAUDE.md's definition of done requires.
+ * SPEC §3 — four sections, in this order, nothing else, then the footer of
+ * heuristics in effect (SPEC §1).
  *
  * No adjectives anywhere in this file. "4.9x budget", never "bloated": the
  * report's job is to hand over numbers, and a number that arrives pre-judged

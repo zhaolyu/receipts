@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Fixture acceptance (CLAUDE.md definition of done #3).
+ * Fixture acceptance (SPEC §6).
  *
  * For each `fixtures/<name>/`: run the audit, then check the findings against
  * that fixture's `EXPECTED.md`.
@@ -60,8 +60,7 @@ interface Assertion {
 function setupFixture(name: string): void {
   // fixtures/broken-repo/SETUP.md asks the runner to generate the oversize
   // file. This is fixture setup, not the auditor writing into a repo it audits
-  // — `receipts audit` itself never writes anywhere but --out. See
-  // IMPLEMENTATION_NOTES.md "Writing into fixtures".
+  // — `receipts audit` itself never writes anywhere but --out.
   if (name !== 'broken-repo') return;
   const blob = join(REPO_ROOT, 'fixtures/broken-repo/blob.bin');
   if (existsSync(blob)) return;

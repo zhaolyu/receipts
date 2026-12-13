@@ -45,7 +45,7 @@ function declaredName(text: string): string | null {
   const end = text.indexOf('\n---', 3);
   if (end === -1) return null;
   const block = text.slice(3, end);
-  for (const line of block.split('\n')) {
+  for (const line of block.split(/\r?\n/)) {
     const match = /^\s*name\s*:\s*(.+?)\s*$/.exec(line);
     if (match && match[1]) return match[1].replace(/^["']|["']$/g, '');
   }
@@ -59,7 +59,7 @@ function declaredName(text: string): string | null {
 export function parseIncludes(unitPath: string, text: string): string[] {
   const out: string[] = [];
   const dir = posix.dirname(unitPath);
-  const lines = text.split('\n');
+  const lines = text.split(/\r?\n/);
   let inFence = false;
   for (const line of lines) {
     if (/^\s*```/.test(line)) {

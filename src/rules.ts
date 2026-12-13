@@ -42,6 +42,7 @@ function parseReceipt(text: string, today: Date): { receipt: Receipt | null; str
   return { receipt: null, stripped: text.trim() };
 }
 
+/** An unparseable retest is never due: guessing a date format would invent findings. */
 function isPast(retest: string, today: Date): boolean {
   const match = /(\d{4})-(\d{2})-(\d{2})/.exec(retest);
   if (!match) return false;
@@ -61,7 +62,7 @@ function checkablePatterns(text: string): string[] {
  * is documentation of a rule, not a rule.
  */
 export function detectRules(unit: ContextUnit, file: WalkedFile, today: Date): void {
-  const lines = file.text.split('\n');
+  const lines = file.text.split(/\r?\n/);
   let inFence = false;
   let inFrontmatter = false;
   let section = '';
